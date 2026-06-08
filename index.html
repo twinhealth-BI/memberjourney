@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twin Precision Treatment — Member 5569501</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface2: #f0f4f8;
+  --border: #e2e8f0;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  --shadow-hover: 0 8px 28px rgba(0,0,0,0.13);
+  --teal: #6c5ce7;
+  --teal-light: #f0eeff;
+  --teal-mid: #7c6ff7;
+  --red: #e53e3e;
+  --red-light: #fff5f5;
+  --orange: #dd6b20;
+  --orange-light: #fff7ed;
+  --blue: #3182ce;
+  --blue-light: #ebf8ff;
+  --purple: #7c3aed;
+  --purple-light: #f5f3ff;
+  --text: #1a202c;
+  --text-mid: #4a5568;
+  --text-muted: #718096;
+  --gold: #d69e2e;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── TOP NAV ── */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #fff;
+  border-bottom: 2px solid var(--border);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.nav-logo {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--teal);
+  padding: 14px 16px 14px 0;
+  border-right: 1px solid var(--border);
+  margin-right: 8px;
+  white-space: nowrap;
+  letter-spacing: -0.5px;
+}
+.nav-btn {
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  transition: all 0.18s;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  position: relative;
+  top: 2px;
+}
+.nav-btn:hover { color: var(--teal); }
+.nav-btn.active { color: var(--teal); border-bottom-color: var(--teal); font-weight: 600; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #1e1535 0%, #2d2448 50%, #3d3154 100%);
+  padding: 36px 40px 30px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content:'';
+  position:absolute;
+  bottom:-60px; right:-60px;
+  width:320px; height:320px;
+  background: radial-gradient(circle, rgba(108,92,231,0.2) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-grid { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:24px; }
+.brand-row { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+.brand-dot { width:38px;height:38px;background:#6c5ce7;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff; }
+.brand-title { font-size:19px;font-weight:800;color:#fff;letter-spacing:-0.4px; }
+.brand-sub { font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:2px;text-transform:uppercase; }
+
+.member-chips { display:flex; flex-wrap:wrap; gap:10px; }
+.chip {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 8px;
+  padding: 8px 14px;
+  color:#fff;
+}
+.chip-label { font-size:9px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1.5px;display:block;margin-bottom:2px; }
+.chip-val { font-size:15px;font-weight:700; }
+.chip-val.accent { color: var(--teal-mid); }
+
+/* Journey Timeline */
+.journey-bar {
+  margin-top: 24px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jb-step { display:flex;align-items:center;gap:8px;flex:1;min-width:120px; }
+.jb-icon {
+  width:34px;height:34px;border-radius:50%;
+  background: #6c5ce7;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.jb-lbl { font-size:10px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px; }
+.jb-date { font-size:13px;font-weight:600;color:#fff; }
+.jb-arrow { color:rgba(255,255,255,0.3);font-size:20px;flex-shrink:0; }
+
+/* ── LAYOUT ── */
+.dash { padding: 32px 40px; }
+@media(max-width:768px){.dash{padding:16px;} .hero{padding:20px;} .top-nav{padding:0 16px;}}
+.section-anchor { scroll-margin-top: 58px; }
+
+.sec-hdr {
+  display:flex; align-items:center; gap:10px;
+  margin-bottom: 20px; margin-top: 8px;
+}
+.sec-hdr-icon { font-size:20px; }
+.sec-hdr-title { font-size:20px;font-weight:800;color:var(--text);letter-spacing:-0.4px; }
+.sec-hdr-pill {
+  font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;
+  text-transform:uppercase;letter-spacing:1px;
+  background:var(--teal-light);color:var(--teal);
+}
+
+.sep { height:1px;background:var(--border);margin:36px 0; }
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+.card-title {
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1.5px;color:var(--text-muted);margin-bottom:14px;
+}
+
+/* ── GRIDS ── */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px;}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px;}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-bottom:24px;}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr);}.g3{grid-template-columns:repeat(2,1fr);}.g21,.g12{grid-template-columns:1fr;}}
+@media(max-width:600px){.g4,.g3,.g2{grid-template-columns:1fr;}}
+
+/* ── METRIC CARD ── */
+.mcard {
+  background:#fff;border:1px solid var(--border);border-radius:14px;
+  padding:20px;box-shadow:var(--shadow);
+  border-top: 4px solid transparent;
+  transition:box-shadow 0.2s,transform 0.2s;
+  cursor:pointer;
+}
+.mcard:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px);}
+.mcard.tc{border-top-color:var(--teal);}
+.mcard.rc{border-top-color:var(--red);}
+.mcard.oc{border-top-color:var(--orange);}
+.mcard.bc{border-top-color:var(--blue);}
+.mcard.pc{border-top-color:var(--purple);}
+
+.ml{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:6px;}
+.mv{font-size:30px;font-weight:800;line-height:1;letter-spacing:-1px;}
+.mv.tc{color:var(--teal);}
+.mv.rc{color:var(--red);}
+.mv.oc{color:var(--orange);}
+.mv.bc{color:var(--blue);}
+.mv.pc{color:var(--purple);}
+.mch{margin-top:8px;font-size:12px;color:var(--text-muted);}
+.mch span{font-weight:600;}
+.mch .up{color:var(--teal);}
+.mch .dn{color:var(--red);}
+
+.prog-bg{background:var(--surface2);border-radius:4px;height:5px;margin-top:10px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:4px;}
+
+/* ── COMPARE ROW ── */
+.crows{}
+.crow{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);gap:8px;}
+.crow:last-child{border-bottom:none;}
+.crow-lbl{flex:1;font-size:13px;color:var(--text);font-weight:500;}
+.crow-range{font-size:10px;color:var(--text-muted);min-width:72px;}
+.crow-start{font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;min-width:52px;text-align:right;}
+.crow-arr{color:var(--text-muted);font-size:13px;flex-shrink:0;}
+.crow-val{font-size:13px;font-weight:700;min-width:52px;text-align:right;font-family:'JetBrains Mono',monospace;}
+.crow-val.good{color:var(--teal);}
+.crow-val.warn{color:var(--orange);}
+.crow-val.bad{color:var(--red);}
+.cbadge{font-size:10px;padding:2px 8px;border-radius:12px;font-weight:700;min-width:56px;text-align:center;}
+.cbadge.good{background:var(--teal-light);color:var(--teal);}
+.cbadge.warn{background:var(--orange-light);color:var(--orange);}
+.cbadge.bad{background:var(--red-light);color:var(--red);}
+.cbadge.neutral{background:var(--surface2);color:var(--text-muted);}
+
+/* ── SCORE ROW ── */
+.srow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);}
+.srow:last-child{border-bottom:none;}
+.srow-lbl{flex:1;font-size:13px;font-weight:500;}
+.srow-start{font-size:11px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;min-width:42px;text-align:right;}
+.srow-arr{color:var(--text-muted);font-size:12px;}
+.srow-latest{font-size:13px;font-weight:700;color:var(--teal);font-family:'JetBrains Mono',monospace;min-width:48px;text-align:right;}
+.srow-bar{width:70px;}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;}
+table.qtbl{width:100%;border-collapse:collapse;}
+table.qtbl th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);padding:8px 12px;border-bottom:2px solid var(--border);text-align:left;white-space:nowrap;}
+table.qtbl td{padding:8px 12px;border-bottom:1px solid #f1f5f9;font-size:12px;font-family:'JetBrains Mono',monospace;white-space:nowrap;}
+table.qtbl tr:last-child td{border-bottom:none;}
+table.qtbl tr:hover td{background:#f8fafc;}
+table.qtbl td:first-child{font-family:'Outfit',sans-serif;font-weight:600;color:var(--text);}
+.td-green{color:var(--teal);font-weight:700;}
+.td-red{color:var(--red);}
+.td-orange{color:var(--orange);}
+
+/* ── BCM GRID ── */
+.bcm-item{background:var(--surface2);border-radius:10px;padding:14px;text-align:center;border:1px solid var(--border);}
+.bcm-label{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;font-weight:600;}
+.bcm-start{font-size:11px;color:var(--text-muted);margin-bottom:4px;}
+.bcm-val{font-size:22px;font-weight:800;letter-spacing:-0.5px;}
+.bcm-diff{font-size:11px;font-weight:600;margin-top:3px;}
+
+/* ── FOOD BAR ── */
+.fbar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.fbar-label{width:80px;font-size:12px;font-weight:600;}
+.fbar-bg{flex:1;background:var(--surface2);border-radius:4px;height:8px;overflow:hidden;}
+.fbar-fill{height:100%;border-radius:4px;}
+.fbar-val{width:44px;text-align:right;font-size:12px;font-family:'JetBrains Mono',monospace;font-weight:600;}
+
+/* ── RATINGS ── */
+.rating-row{display:flex;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);gap:12px;}
+.rating-row:last-child{border-bottom:none;}
+.rating-name{flex:1;font-size:14px;font-weight:600;}
+.star-wrap{display:flex;gap:2px;align-items:center;}
+.star{font-size:18px;line-height:1;}
+.star.full{color:#f6c90e;}
+.star.half{position:relative;display:inline-block;color:#e2e8f0;}
+.star.half::after{content:'★';position:absolute;left:0;top:0;width:50%;overflow:hidden;color:#f6c90e;}
+.rating-num{font-size:20px;font-weight:800;color:var(--gold);font-family:'JetBrains Mono',monospace;min-width:40px;text-align:right;}
+
+/* ── HIGHLIGHT BOX ── */
+.hlbox{background:linear-gradient(135deg,var(--teal-light),#fff);border:1px solid rgba(108,92,231,0.2);border-radius:12px;padding:20px;margin-bottom:16px;}
+.hlbox-big{font-size:44px;font-weight:800;color:var(--teal);line-height:1;letter-spacing:-2px;}
+.hlbox-lbl{font-size:12px;color:var(--text-muted);margin-top:4px;}
+
+/* ── CHART WRAP ── */
+.chart-wrap{position:relative;width:100%;}
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;
+}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  background:#fff;border-radius:18px;padding:28px;
+  max-width:520px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.25);
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.93);}to{opacity:1;transform:scale(1);}}
+.modal-title{font-size:18px;font-weight:800;color:var(--text);margin-bottom:4px;}
+.modal-sub{font-size:12px;color:var(--text-muted);margin-bottom:20px;}
+.modal-close{
+  float:right;background:var(--surface2);border:none;border-radius:8px;
+  padding:4px 10px;cursor:pointer;font-size:18px;color:var(--text-muted);
+  transition:background 0.15s;
+}
+.modal-close:hover{background:var(--border);}
+.modal-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.ms-item{background:var(--surface2);border-radius:10px;padding:12px;}
+.ms-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px;}
+.ms-val{font-size:22px;font-weight:800;}
+.ms-val.tc{color:var(--teal);}
+.ms-val.rc{color:var(--red);}
+.ms-val.oc{color:var(--orange);}
+.ms-val.bc{color:var(--blue);}
+.ms-change{font-size:12px;color:var(--text-muted);margin-top:2px;}
+
+/* Tooltip pill for cards */
+.mcard .tooltip-hint{font-size:10px;color:var(--text-muted);margin-top:8px;opacity:0.6;}
+
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+  <div class="nav-logo" style="display:flex;align-items:center;gap:8px;padding:10px 16px 10px 0;border-right:1px solid var(--border);margin-right:8px;">
+  <img src="data:image/png;base64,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" alt="Twin Health Logo" style="height:28px;width:28px;object-fit:contain;border-radius:6px;flex-shrink:0;">
+  <span style="display:flex;flex-direction:column;line-height:1.1;font-family:'Nunito', 'Varela Round', 'Outfit', sans-serif;"><span style="font-size:15px;font-weight:900;color:#3d3154;letter-spacing:-0.3px;">twin</span><span style="font-size:15px;font-weight:900;color:#3d3154;letter-spacing:-0.3px;">health</span></span>
+</div>
+  <button class="nav-btn active" onclick="navTo('overview',this)">Overview</button>
+  <button class="nav-btn" onclick="navTo('journey',this)">Journey</button>
+  <button class="nav-btn" onclick="navTo('health',this)">Lab Results</button>
+  <button class="nav-btn" onclick="navTo('bcm',this)">Body Composition</button>
+  <button class="nav-btn" onclick="navTo('scores',this)">Health Scores</button>
+  <button class="nav-btn" onclick="navTo('nutrition',this)">Nutrition & Engagement</button>
+  <button class="nav-btn" onclick="navTo('trends',this)">Trends</button>
+  <button class="nav-btn" onclick="navTo('ratings',this)">Ratings</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="brand-row">
+    <img src="data:image/png;base64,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" 
+         alt="Twin Health Logo" 
+         style="height:52px;width:52px;object-fit:contain;border-radius:10px;background:#fff;padding:4px;flex-shrink:0;">
+    <div>
+      <div class="brand-title">Twin Precision Treatment</div>
+      <div class="brand-sub">Member Progress Report</div>
+    </div>
+  </div>
+  <div class="member-chips">
+    <div class="chip"><span class="chip-label">Member ID</span><span class="chip-val accent">5569501</span></div>
+    <div class="chip"><span class="chip-label">Health Coach</span><span class="chip-val">Ramya R</span></div>
+    <div class="chip"><span class="chip-label">Physician</span><span class="chip-val">Dr. Teju Velkoor</span></div>
+    <div class="chip"><span class="chip-label">Program</span><span class="chip-val">Diabetes</span></div>
+    <div class="chip"><span class="chip-label">Age</span><span class="chip-val">27 yrs</span></div>
+    <div class="chip"><span class="chip-label">Program Day</span><span class="chip-val accent">352</span></div>
+  </div>
+  <div class="journey-bar">
+    <div class="jb-step">
+      <div class="jb-icon">📋</div>
+      <div><div class="jb-lbl">Enrollment</div><div class="jb-date">16 Jun 2025</div></div>
+    </div>
+    <div class="jb-arrow">→</div>
+    <div class="jb-step">
+      <div class="jb-icon">📱</div>
+      <div><div class="jb-lbl">App Install</div><div class="jb-date">16 Jun 2025</div></div>
+    </div>
+    <div class="jb-arrow">→</div>
+    <div class="jb-step">
+      <div class="jb-icon" style="background:#ffd166;">⚡</div>
+      <div><div class="jb-lbl">Activation</div><div class="jb-date">21 Jun 2025</div></div>
+    </div>
+    <div class="jb-arrow">→</div>
+    <div class="jb-step">
+      <div class="jb-icon" style="background:#a78bfa;">🏆</div>
+      <div><div class="jb-lbl">Active Journey</div><div class="jb-date">352 Days</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD BODY -->
+<div class="dash">
+
+  <!-- OVERVIEW -->
+  <div class="section-anchor" id="overview">
+    <div class="sec-hdr">
+      <span class="sec-hdr-icon">⚡</span>
+      <span class="sec-hdr-title">Key Achievements</span>
+      <span class="sec-hdr-pill">Remarkable Progress</span>
+    </div>
+    <div class="g4">
+      <div class="mcard tc" onclick="openModal('hba1c')">
+        <div class="ml">HbA1c</div>
+        <div class="mv tc">5.70</div>
+        <div class="mch"><span class="up">↓ from 11.00</span> · Normal range &lt;5.6</div>
+        <div class="prog-bg"><div class="prog-fill" style="width:48%;background:var(--teal);"></div></div>
+        <div class="tooltip-hint">Click for details →</div>
+      </div>
+      <div class="mcard oc" onclick="openModal('weight')">
+        <div class="ml">Weight Lost</div>
+        <div class="mv oc">29.9 kg</div>
+        <div class="mch"><span class="up">↓ 102 → 72.1 kg</span> · 29.3% reduction</div>
+        <div class="prog-bg"><div class="prog-fill" style="width:29%;background:var(--orange);"></div></div>
+        <div class="tooltip-hint">Click for details →</div>
+      </div>
+      <div class="mcard bc" onclick="openModal('metabolic')">
+        <div class="ml">Metabolic Score</div>
+        <div class="mv bc">98.98</div>
+        <div class="mch"><span class="up">↑ from 65.53</span> · Near perfect</div>
+        <div class="prog-bg"><div class="prog-fill" style="width:99%;background:var(--blue);"></div></div>
+        <div class="tooltip-hint">Click for details →</div>
+      </div>
+      <div class="mcard tc" onclick="openModal('metage')">
+        <div class="ml">Metabolic Age</div>
+        <div class="mv tc">27 yrs</div>
+        <div class="mch"><span class="up">↓ from 34 yrs</span> · Matches real age!</div>
+        <div class="prog-bg"><div class="prog-fill" style="width:80%;background:var(--teal);"></div></div>
+        <div class="tooltip-hint">Click for details →</div>
+      </div>
+    </div>
+    <div class="g4">
+      <div class="mcard tc" onclick="openModal('bmi')">
+        <div class="ml">BMI</div>
+        <div class="mv tc">24.66</div>
+        <div class="mch"><span class="up">↓ from 34.88</span> · Normal range</div>
+        <div class="tooltip-hint">Click for details →</div>
+      </div>
+      <div class="mcard tc" onclick="openModal('visceral')">
+        <div class="ml">Visceral Fat</div>
+        <div class="mv tc">7.0</div>
+        <div class="mch"><span class="up">↓ from 17.0</span> · 59% reduced</div>
+        <div class="tooltip-hint">Click for details →</div>
+      </div>
+      <div class="mcard bc" onclick="openModal('cholesterol')">
+        <div class="ml">Total Cholesterol</div>
+        <div class="mv bc">136</div>
+        <div class="mch"><span class="up">↓ from 220</span> · Range 125–200</div>
+        <div class="tooltip-hint">Click for details →</div>
+      </div>
+      <div class="mcard pc" onclick="openModal('homa')">
+        <div class="ml">HOMA2-IR</div>
+        <div class="mv pc">1.19</div>
+        <div class="mch"><span class="up">↓ from 3.65</span> · Target &lt;1.2 ✓</div>
+        <div class="tooltip-hint">Click for details →</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- JOURNEY -->
+  <div class="section-anchor" id="journey">
+    <div class="sec-hdr">
+      <span class="sec-hdr-icon">🗓️</span>
+      <span class="sec-hdr-title">Engagement & Adherence Journey</span>
+    </div>
+    <div class="g21">
+      <div class="card">
+        <div class="card-title">Monthly Adherence — Macro · Micro · Biota Compliance Trend</div>
+        <div class="chart-wrap" style="height:260px;"><canvas id="adherenceChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Overall Engagement Stats</div>
+        <div class="crow"><div class="crow-lbl">Total Food Entries</div><div class="crow-val good">2,507</div></div>
+        <div class="crow"><div class="crow-lbl">🟢 Green Foods</div><div class="crow-val good">1,905</div><div class="cbadge good">76%</div></div>
+        <div class="crow"><div class="crow-lbl">🔴 Red Foods</div><div class="crow-val bad">336</div><div class="cbadge warn">13.4%</div></div>
+        <div class="crow"><div class="crow-lbl">🟠 Orange Foods</div><div class="crow-val warn">266</div><div class="cbadge neutral">10.6%</div></div>
+        <div class="crow"><div class="crow-lbl">GFY Score</div><div class="crow-val good">75.99%</div></div>
+        <div class="crow"><div class="crow-lbl">Avg Daily Steps</div><div class="crow-val" style="color:var(--blue);">11,134</div></div>
+        <div class="crow"><div class="crow-lbl">Avg Sleep Hours</div><div class="crow-val" style="color:var(--blue);">6.58 hrs</div></div>
+      </div>
+    </div>
+
+    <!-- QUARTERLY TABLE WITH TREND SPARKLINE -->
+    <div class="card">
+      <div class="card-title">Quarterly Engagement Breakdown</div>
+      <div class="tbl-wrap">
+        <table class="qtbl">
+          <thead>
+            <tr>
+              <th>Period (Days)</th>
+              <th>Total Foods</th>
+              <th>🟢 Green</th>
+              <th>🔴 Red</th>
+              <th>🟠 Orange</th>
+
+              <th>Macro</th>
+              <th>Micro</th>
+              <th>Biota</th>
+              <th>Steps</th>
+              <th>Sleep(h)</th>
+
+            </tr>
+          </thead>
+          <tbody id="qtbl-body"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="card-title">Macro · Micro · Biota Trend Across Periods</div>
+        <div class="chart-wrap" style="height:200px;"><canvas id="qTrendChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- LAB RESULTS -->
+  <div class="section-anchor" id="health">
+    <div class="sec-hdr">
+      <span class="sec-hdr-icon">🔬</span>
+      <span class="sec-hdr-title">Lab Results — Start vs Latest</span>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Diabetic Profile</div>
+        <div class="crows">
+          <div class="crow"><div class="crow-lbl">HbA1c</div><div class="crow-range">&lt; 5.6</div><div class="crow-start">11.00</div><div class="crow-arr">→</div><div class="crow-val good">5.70</div><div class="cbadge good">↓ 48%</div></div>
+          <div class="crow"><div class="crow-lbl">Glucose</div><div class="crow-range">70–100</div><div class="crow-start">243.00</div><div class="crow-arr">→</div><div class="crow-val good">69.20</div><div class="cbadge good">↓ 71%</div></div>
+          <div class="crow"><div class="crow-lbl">C-Peptide</div><div class="crow-range">0.81–3.85</div><div class="crow-start">3.49</div><div class="crow-arr">→</div><div class="crow-val good">1.80</div><div class="cbadge good">Normal</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">HOMA2 — Insulin Resistance</div>
+        <div class="crows">
+          <div class="crow"><div class="crow-lbl">HOMA2-IR</div><div class="crow-range">&lt; 1.2</div><div class="crow-start">3.65</div><div class="crow-arr">→</div><div class="crow-val good">1.19</div><div class="cbadge good">↓ 67%</div></div>
+          <div class="crow"><div class="crow-lbl">HOMA2-B (β-cell)</div><div class="crow-range">&gt; 75</div><div class="crow-start">34.60</div><div class="crow-arr">→</div><div class="crow-val good">191.50</div><div class="cbadge good">↑ 454%</div></div>
+          <div class="crow"><div class="crow-lbl">HOMA2-S (Sensitivity)</div><div class="crow-range">&gt; 65</div><div class="crow-start">27.40</div><div class="crow-arr">→</div><div class="crow-val good">83.80</div><div class="cbadge good">↑ 206%</div></div>
+        </div>
+        <div style="margin-top:14px;padding:12px;background:var(--teal-light);border-radius:8px;border:1px solid rgba(108,92,231,0.2);">
+          <div style="font-size:11px;font-weight:700;color:var(--teal);margin-bottom:3px;">🌟 Beta Cell Revival</div>
+          <div style="font-size:12px;color:var(--text-mid);">HOMA2-B surged 454% indicating significant pancreatic beta cell recovery.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Lipid Profile</div>
+        <div class="crows">
+          <div class="crow"><div class="crow-lbl">Total Cholesterol</div><div class="crow-range">125–200</div><div class="crow-start">220.00</div><div class="crow-arr">→</div><div class="crow-val good">136.00</div><div class="cbadge good">↓ 38%</div></div>
+          <div class="crow"><div class="crow-lbl">HDL Cholesterol</div><div class="crow-range">40–80</div><div class="crow-start">28.00</div><div class="crow-arr">→</div><div class="crow-val good">49.90</div><div class="cbadge good">↑ 78%</div></div>
+          <div class="crow"><div class="crow-lbl">LDL Cholesterol</div><div class="crow-range">85–130</div><div class="crow-start">143.20</div><div class="crow-arr">→</div><div class="crow-val good">78.40</div><div class="cbadge good">↓ 45%</div></div>
+          <div class="crow"><div class="crow-lbl">Non-HDL Cholesterol</div><div class="crow-range">&lt; 140</div><div class="crow-start">192.00</div><div class="crow-arr">→</div><div class="crow-val good">86.10</div><div class="cbadge good">↓ 55%</div></div>
+          <div class="crow"><div class="crow-lbl">Triglycerides</div><div class="crow-range">25–150</div><div class="crow-start">244.00</div><div class="crow-arr">→</div><div class="crow-val good">54.60</div><div class="cbadge good">↓ 78%</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Kidney Profile</div>
+        <div class="crows">
+          <div class="crow"><div class="crow-lbl">Creatinine</div><div class="crow-range">0.6–1.3</div><div class="crow-start">0.70</div><div class="crow-arr">→</div><div class="crow-val good">0.90</div><div class="cbadge good">Normal</div></div>
+          <div class="crow"><div class="crow-lbl">GFR</div><div class="crow-range">≥ 90</div><div class="crow-start">130.32</div><div class="crow-arr">→</div><div class="crow-val good">120.05</div><div class="cbadge good">Normal</div></div>
+        </div>
+        <div class="card-title" style="margin-top:16px;">Liver Function</div>
+        <div class="crows">
+          <div class="crow"><div class="crow-lbl">ALT</div><div class="crow-range">10–49</div><div class="crow-start">28.00</div><div class="crow-arr">→</div><div class="crow-val good">16.80</div><div class="cbadge good">↓ 40%</div></div>
+          <div class="crow"><div class="crow-lbl">AST</div><div class="crow-range">0–34</div><div class="crow-start">24.00</div><div class="crow-arr">→</div><div class="crow-val good">30.60</div><div class="cbadge good">Normal</div></div>
+          <div class="crow"><div class="crow-lbl">GGT</div><div class="crow-range">0–73</div><div class="crow-start">25.00</div><div class="crow-arr">→</div><div class="crow-val good">8.20</div><div class="cbadge good">↓ 67%</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Cardiac Risk Markers</div>
+        <div class="crows">
+          <div class="crow"><div class="crow-lbl">hs-CRP (Inflammation)</div><div class="crow-range">&lt; 1</div><div class="crow-start">4.80</div><div class="crow-arr">→</div><div class="crow-val warn">1.50</div><div class="cbadge warn">↓ 69%</div></div>
+        </div>
+        <div style="margin-top:12px;padding:12px;background:var(--orange-light);border-radius:8px;border:1px solid rgba(221,107,32,0.2);">
+          <div style="font-size:11px;font-weight:700;color:var(--orange);">⚠️ Ongoing Improvement</div>
+          <div style="font-size:12px;color:var(--text-mid);margin-top:3px;">hs-CRP dropped 69% but still above optimal &lt;1. Inflammation continues resolving.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Derived Indices</div>
+        <div class="crows">
+          <div class="crow"><div class="crow-lbl">TyG Index</div><div class="crow-range">&lt; 4.49</div><div class="crow-start">5.50</div><div class="crow-arr">→</div><div class="crow-val good">4.10</div><div class="cbadge good">Normal</div></div>
+          <div class="crow"><div class="crow-lbl">Liver Fat Score (LFS)</div><div class="crow-range">&lt; -0.640</div><div class="crow-start">—</div><div class="crow-arr">→</div><div class="crow-val good">-2.50</div><div class="cbadge good">Excellent</div></div>
+          <div class="crow"><div class="crow-lbl">AIP</div><div class="crow-range">&lt; 0.11</div><div class="crow-start">0.60</div><div class="crow-arr">→</div><div class="crow-val good">-0.30</div><div class="cbadge good">Excellent</div></div>
+          <div class="crow"><div class="crow-lbl">Framingham Risk Score</div><div class="crow-range">&lt;10 optimal</div><div class="crow-start">3.40</div><div class="crow-arr">→</div><div class="crow-val good">0.70</div><div class="cbadge good">↓ 79%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- BCM -->
+  <div class="section-anchor" id="bcm">
+    <div class="sec-hdr">
+      <span class="sec-hdr-icon">⚖️</span>
+      <span class="sec-hdr-title">Body Composition (BCM)</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+      <div class="bcm-item"><div class="bcm-label">Weight</div><div class="bcm-start">Start: 102.0 kg</div><div class="bcm-val" style="color:var(--teal);">72.1 kg</div><div class="bcm-diff" style="color:var(--teal);">▼ 29.9 kg (29.3%)</div></div>
+      <div class="bcm-item"><div class="bcm-label">BMI</div><div class="bcm-start">Start: 34.88</div><div class="bcm-val" style="color:var(--teal);">24.66</div><div class="bcm-diff" style="color:var(--teal);">▼ Obese → Normal</div></div>
+      <div class="bcm-item"><div class="bcm-label">Body Fat %</div><div class="bcm-start">Start: 41.3%</div><div class="bcm-val" style="color:var(--teal);">21.5%</div><div class="bcm-diff" style="color:var(--teal);">▼ 19.8 pts</div></div>
+      <div class="bcm-item"><div class="bcm-label">Visceral Fat</div><div class="bcm-start">Start: 17.0</div><div class="bcm-val" style="color:var(--teal);">7.0</div><div class="bcm-diff" style="color:var(--teal);">▼ 59% reduced</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+      <div class="bcm-item"><div class="bcm-label">Muscle Mass</div><div class="bcm-start">Start: 57.3 kg</div><div class="bcm-val" style="color:var(--blue);">53.8 kg</div><div class="bcm-diff" style="color:var(--text-muted);">▼ 3.5 kg</div></div>
+      <div class="bcm-item"><div class="bcm-label">Subcutaneous Fat</div><div class="bcm-start">Start: 36.0</div><div class="bcm-val" style="color:var(--teal);">19.1</div><div class="bcm-diff" style="color:var(--teal);">▼ 47% reduced</div></div>
+      <div class="bcm-item"><div class="bcm-label">BMR</div><div class="bcm-start">Start: 1,672</div><div class="bcm-val" style="color:var(--blue);">1,592</div><div class="bcm-diff" style="color:var(--text-muted);">▼ 80 kcal</div></div>
+      <div class="bcm-item"><div class="bcm-label">Metabolic Age</div><div class="bcm-start">Start: 34 yrs</div><div class="bcm-val" style="color:var(--teal);">27 yrs</div><div class="bcm-diff" style="color:var(--teal);">▼ 7 years younger!</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Weight Journey (Monthly)</div>
+      <div class="chart-wrap" style="height:240px;"><canvas id="weightChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- HEALTH SCORES -->
+  <div class="section-anchor" id="scores">
+    <div class="sec-hdr">
+      <span class="sec-hdr-icon">📊</span>
+      <span class="sec-hdr-title">Health Score Transformation</span>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Metabolic Health Scores — Radar</div>
+        <div class="chart-wrap" style="height:360px;"><canvas id="radarChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Twin Scores — Radar</div>
+        <div class="chart-wrap" style="height:360px;"><canvas id="twinScoresRadar"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- NUTRITION -->
+  <div class="section-anchor" id="nutrition">
+    <div class="sec-hdr">
+      <span class="sec-hdr-icon">🥗</span>
+      <span class="sec-hdr-title">Nutrition, Sleep & Steps</span>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Food Quality Distribution (Overall)</div>
+        <div class="fbar-row">
+          <div class="fbar-label" style="color:var(--teal);">🟢 Green</div>
+          <div class="fbar-bg"><div class="fbar-fill" style="width:76%;background:var(--teal);"></div></div>
+          <div class="fbar-val" style="color:var(--teal);">1,905</div>
+        </div>
+        <div class="fbar-row">
+          <div class="fbar-label" style="color:var(--red);">🔴 Red</div>
+          <div class="fbar-bg"><div class="fbar-fill" style="width:13%;background:var(--red);"></div></div>
+          <div class="fbar-val" style="color:var(--red);">336</div>
+        </div>
+        <div class="fbar-row">
+          <div class="fbar-label" style="color:var(--orange);">🟠 Orange</div>
+          <div class="fbar-bg"><div class="fbar-fill" style="width:11%;background:var(--orange);"></div></div>
+          <div class="fbar-val" style="color:var(--orange);">266</div>
+        </div>
+        <div style="margin-top:18px;">
+          <div class="card-title">Compliance Scores (Overall Avg)</div>
+          <div class="fbar-row">
+            <div class="fbar-label">Macro</div>
+            <div class="fbar-bg"><div class="fbar-fill" style="width:61%;background:var(--blue);"></div></div>
+            <div class="fbar-val" style="color:var(--blue);">60.98</div>
+          </div>
+          <div class="fbar-row">
+            <div class="fbar-label">Micro</div>
+            <div class="fbar-bg"><div class="fbar-fill" style="width:70%;background:var(--blue);"></div></div>
+            <div class="fbar-val" style="color:var(--blue);">69.67</div>
+          </div>
+          <div class="fbar-row">
+            <div class="fbar-label">Biota</div>
+            <div class="fbar-bg"><div class="fbar-fill" style="width:85%;background:var(--teal);"></div></div>
+            <div class="fbar-val" style="color:var(--teal);">84.93</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Steps & Sleep by Quarter</div>
+        <div class="chart-wrap" style="height:240px;"><canvas id="stepsChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- TRENDS -->
+  <div class="section-anchor" id="trends">
+    <div class="sec-hdr">
+      <span class="sec-hdr-icon">📈</span>
+      <span class="sec-hdr-title">Key Health Trends</span>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Weight Journey</div>
+        <div class="chart-wrap" style="height:200px;"><canvas id="weightTrendChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">BMI Progress</div>
+        <div class="chart-wrap" style="height:200px;"><canvas id="bmiChart"></canvas></div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Visceral Fat Reduction</div>
+        <div class="chart-wrap" style="height:200px;"><canvas id="visceralChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Body Fat % Journey</div>
+        <div class="chart-wrap" style="height:200px;"><canvas id="fatChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- RATINGS -->
+  <div class="section-anchor" id="ratings">
+    <div class="sec-hdr">
+      <span class="sec-hdr-icon">⭐</span>
+      <span class="sec-hdr-title">Member Satisfaction Ratings</span>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Average Ratings (Out of 5)</div>
+        <div class="rating-row">
+          <div class="rating-name">Energy Rating</div>
+          <div class="star-wrap">
+            <span class="star full">★</span><span class="star full">★</span><span class="star full">★</span><span class="star full">★</span><span class="star full">★</span>
+          </div>
+          <div class="rating-num">4.79</div>
+        </div>
+        <div class="rating-row">
+          <div class="rating-name">Mood Rating</div>
+          <div class="star-wrap">
+            <span class="star full">★</span><span class="star full">★</span><span class="star full">★</span><span class="star full">★</span><span class="star full">★</span>
+          </div>
+          <div class="rating-num">4.79</div>
+        </div>
+        <div class="rating-row">
+          <div class="rating-name">Coach Service Rating</div>
+          <div class="star-wrap">
+            <span class="star full">★</span><span class="star full">★</span><span class="star full">★</span><span class="star full">★</span><span class="star full">★</span>
+          </div>
+          <div class="rating-num">4.99</div>
+        </div>
+        <div class="rating-row">
+          <div class="rating-name">Twin Service Rating</div>
+          <div class="star-wrap">
+            <span class="star full">★</span><span class="star full">★</span><span class="star full">★</span><span class="star full">★</span><span class="star full">★</span>
+          </div>
+          <div class="rating-num">4.99</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Program Summary</div>
+        <div class="crow"><div class="crow-lbl">Program Duration</div><div class="crow-val good">352 days</div></div>
+        <div class="crow"><div class="crow-lbl">Total Food Logs</div><div class="crow-val good">2,507 entries</div></div>
+        <div class="crow"><div class="crow-lbl">Logging Consistency</div><div class="crow-val good">98.6%</div></div>
+        <div class="crow"><div class="crow-lbl">Avg Daily Steps</div><div class="crow-val" style="color:var(--blue);">11,134 steps</div></div>
+        <div class="crow"><div class="crow-lbl">Green Food Rate</div><div class="crow-val good">76%</div></div>
+        <div class="crow"><div class="crow-lbl">Diabetes Remission</div><div class="crow-val good">HbA1c 5.7 ✓</div></div>
+        <div class="crow"><div class="crow-lbl">Insulin Resistance</div><div class="crow-val good">Resolved ✓</div></div>
+        <div style="margin-top:16px;padding:14px;background:var(--teal-light);border-radius:10px;border:1px solid rgba(108,92,231,0.2);">
+          <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px;">🏆 Transformation Summary</div>
+          <div style="font-size:12px;color:var(--text-mid);line-height:1.7;">In 352 days, Member 5569501 achieved a remarkable health turnaround — losing 29.9 kg, normalizing HbA1c from 11.0 to 5.7, achieving near-perfect metabolic scores, and reversing insulin resistance through dedicated adherence to Twin Precision Treatment.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:11px;border-top:1px solid var(--border);margin-top:20px;">
+  Twin Precision Treatment &nbsp;·&nbsp; Member 5569501 &nbsp;·&nbsp; Health Coach: Ramya R &nbsp;·&nbsp; Physician: Dr. Teju Velkoor &nbsp;·&nbsp; June 2026
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-sub" id="modal-sub"></div>
+    <div class="modal-stats" id="modal-stats"></div>
+    <div id="modal-chart-wrap" style="display:none;"><canvas id="modal-chart" height="150"></canvas></div>
+  </div>
+</div>
+
+<script>
+// ── NAV ──
+function navTo(id, btn) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+// Highlight nav on scroll
+const sections = ['overview','journey','health','bcm','scores','nutrition','trends','ratings'];
+window.addEventListener('scroll', ()=>{
+  let current = sections[0];
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top < 100) current = id;
+  });
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+    b.classList.toggle('active', sections[i]===current);
+  });
+});
+
+// ── QUARTERLY TABLE ──
+const qData = [
+  ['0 – 29',272,194,53,25,71.32,47.17,72.06,79.33,8303,6.78,1425.99],
+  ['30 – 59',214,151,45,18,70.56,50.17,70.30,80.80,7522,6.36,1252.48],
+  ['60 – 89',247,184,35,28,74.49,56.67,73.87,86.47,7628,6.47,1571.06],
+  ['90 – 119',205,159,30,16,77.56,62.00,66.60,86.67,11655,6.79,1340.00],
+  ['120 – 149',200,153,26,21,76.50,59.58,67.12,87.20,13588,6.76,1328.96],
+  ['150 – 179',212,159,29,24,75.00,66.83,72.34,88.07,12063,7.05,1420.94],
+  ['180 – 209',198,151,18,29,76.26,67.92,68.03,85.93,12773,6.29,1259.41],
+  ['210 – 239',219,184,15,20,84.02,67.59,73.23,87.24,11284,6.98,1291.11],
+  ['240 – 269',196,160,22,14,81.63,70.17,69.26,82.93,12852,6.55,1373.41],
+  ['270 – 299',208,160,24,24,76.92,61.33,69.01,83.07,12427,6.41,1334.25],
+  ['300 – 329',192,141,20,31,73.44,60.25,66.10,85.20,12252,6.50,1283.90],
+  ['330 – 352',144,109,19,16,75.69,63.00,67.57,87.10,11053,5.92,1503.84],
+];
+const tbody = document.getElementById('qtbl-body');
+qData.forEach(r=>{
+  const gfy = r[5];
+  const gfyColor = gfy>=80?'td-green':gfy>=75?'':gfy<72?'td-red':'';
+  tbody.innerHTML += `<tr>
+    <td>${r[0]}</td>
+    <td>${r[1]}</td>
+    <td class="td-green">${r[2]}</td>
+    <td class="td-red">${r[3]}</td>
+    <td class="td-orange">${r[4]}</td>
+    <td class="${gfyColor}">${r[5]}</td>
+    <td>${r[6]}</td>
+    <td>${r[7]}</td>
+    <td>${r[8]}</td>
+    <td>${r[9].toLocaleString()}</td>
+    <td>${r[10]}</td>
+    <td>${r[11].toLocaleString()}</td>
+  </tr>`;
+});
+
+const qLabels = qData.map(r=>r[0]);
+Chart.defaults.color = '#718096';
+Chart.defaults.borderColor = '#e2e8f0';
+
+// Global data label plugin
+const dataLabelPlugin = {
+  id: 'dataLabels',
+  afterDatasetsDraw(chart, args, opts) {
+    if (!opts || opts.show === false) return;
+    const {ctx} = chart;
+    chart.data.datasets.forEach((dataset, i) => {
+      const meta = chart.getDatasetMeta(i);
+      if (meta.hidden) return;
+      // Skip non-line/bar types (radar etc)
+      const type = meta.type || chart.config.type;
+      if (type === 'radar' || type === 'pie' || type === 'doughnut') return;
+      meta.data.forEach((element, j) => {
+        const val = dataset.data[j];
+        if (val === null || val === undefined) return;
+        const displayVal = opts.formatter ? opts.formatter(val) : val;
+        ctx.save();
+        ctx.font = opts.font || 'bold 9px Outfit, sans-serif';
+        ctx.fillStyle = opts.color || (typeof dataset.borderColor === 'string' ? dataset.borderColor : '#4a5568');
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        const x = element.x;
+        const y = element.y - 5;
+        // Background pill for readability
+        const textW = ctx.measureText(displayVal).width;
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fillRect(x - textW/2 - 2, y - 11, textW + 4, 12);
+        ctx.fillStyle = opts.color || (typeof dataset.borderColor === 'string' ? dataset.borderColor : '#4a5568');
+        ctx.fillText(displayVal, x, y);
+        ctx.restore();
+      });
+    });
+  }
+};
+Chart.register(dataLabelPlugin);
+
+// ── ADHERENCE CHART (Monthly Macro/Micro/Biota trend) ──
+new Chart(document.getElementById('adherenceChart'),{
+  type:'line',
+  data:{labels:qLabels,datasets:[
+    {label:'Macro',data:qData.map(r=>r[6]),borderColor:'#dd6b20',backgroundColor:'rgba(221,107,32,0.07)',fill:false,tension:0.4,pointRadius:4,pointBackgroundColor:'#dd6b20'},
+    {label:'Micro',data:qData.map(r=>r[7]),borderColor:'#3182ce',backgroundColor:'rgba(49,130,206,0.07)',fill:false,tension:0.4,pointRadius:4,pointBackgroundColor:'#3182ce'},
+    {label:'Biota',data:qData.map(r=>r[8]),borderColor:'#6c5ce7',backgroundColor:'rgba(108,92,231,0.07)',fill:false,tension:0.4,pointRadius:4,pointBackgroundColor:'#6c5ce7'}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{labels:{font:{size:11},color:'#4a5568'}},
+      dataLabels:{show:true,font:'bold 9px Outfit',formatter:v=>v.toFixed(1)}
+    },
+    scales:{
+      x:{ticks:{font:{size:10}},grid:{color:'#f1f5f9'}},
+      y:{min:40,max:100,ticks:{font:{size:10}},grid:{color:'#f1f5f9'}}
+    }
+  }
+});
+
+// ── Q TREND CHART (Macro/Micro/Biota) ──
+new Chart(document.getElementById('qTrendChart'),{
+  type:'line',
+  data:{labels:qLabels,datasets:[
+    {label:'Macro',data:qData.map(r=>r[6]),borderColor:'#dd6b20',backgroundColor:'rgba(221,107,32,0.07)',fill:false,tension:0.4,pointRadius:4,pointBackgroundColor:'#dd6b20'},
+    {label:'Micro',data:qData.map(r=>r[7]),borderColor:'#3182ce',backgroundColor:'rgba(49,130,206,0.07)',fill:false,tension:0.4,pointRadius:4,pointBackgroundColor:'#3182ce'},
+    {label:'Biota',data:qData.map(r=>r[8]),borderColor:'#6c5ce7',backgroundColor:'rgba(108,92,231,0.07)',fill:false,tension:0.4,pointRadius:4,pointBackgroundColor:'#6c5ce7'}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{labels:{font:{size:11},color:'#4a5568'}},
+      dataLabels:{show:true,font:'bold 8px Outfit',formatter:v=>v.toFixed(1)}
+    },
+    scales:{
+      x:{ticks:{font:{size:9}},grid:{color:'#f1f5f9'}},
+      y:{min:40,max:100,ticks:{font:{size:9}},grid:{color:'#f1f5f9'}}
+    }
+  }
+});
+
+// ── WEIGHT CHART ──
+const wLabels=['Jun-25','Jul-25','Aug-25','Sep-25','Oct-25','Nov-25','Dec-25','Jan-26','Feb-26','Mar-26','Apr-26','May-26','Jun-26'];
+const wData=[102,99.5,96.2,93.1,89.8,86.5,83.2,80.0,77.3,75.1,73.5,72.1,72.1];
+new Chart(document.getElementById('weightChart'),{
+  type:'line',
+  data:{labels:wLabels,datasets:[{label:'Weight (kg)',data:wData,borderColor:'#dd6b20',backgroundColor:'rgba(221,107,32,0.08)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#dd6b20'}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:11},color:'#4a5568'}},dataLabels:{show:true,font:'bold 9px Outfit',color:'#dd6b20',formatter:v=>v.toFixed(1)}},scales:{x:{ticks:{font:{size:10}},grid:{color:'#f1f5f9'}},y:{min:65,max:110,ticks:{font:{size:10}},grid:{color:'#f1f5f9'}}}}
+});
+
+// ── RADAR ──
+// MHS Radar
+new Chart(document.getElementById('radarChart'),{
+  type:'radar',
+  data:{
+    labels:['Metabolic','Diabetes','Obesity','Lipid','Heart','Liver','Kidney','Pancreas','Insulin Res.','Inflammation'],
+    datasets:[
+      {label:'Start',data:[65.53,71.25,27.5,62,62.94,20,97.5,50,20,10],borderColor:'rgba(229,62,62,0.8)',backgroundColor:'rgba(229,62,62,0.1)',pointBackgroundColor:'rgba(229,62,62,0.8)',pointRadius:5,pointHoverRadius:7},
+      {label:'Latest',data:[98.98,100,94,100,100,100,100,100,100,90],borderColor:'rgba(108,92,231,0.95)',backgroundColor:'rgba(108,92,231,0.12)',pointBackgroundColor:'rgba(108,92,231,0.95)',pointRadius:5,pointHoverRadius:7}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{labels:{font:{size:12},color:'#4a5568',padding:20}},
+      tooltip:{callbacks:{label:function(ctx){return ctx.dataset.label+': '+ctx.raw;}}}
+    },
+    scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:9},backdropColor:'transparent',color:'#a0aec0'},grid:{color:'#e2e8f0'},pointLabels:{font:{size:11,weight:'600'},color:'#4a5568'}}}
+  }
+});
+
+// Twin Scores Radar
+new Chart(document.getElementById('twinScoresRadar'),{
+  type:'radar',
+  data:{
+    labels:['Oxidative Stress','Body Composition','Heart Resilience','Metabolic & Mitochondrial'],
+    datasets:[
+      {label:'Start',data:[50,33.33,50.05,50],borderColor:'rgba(229,62,62,0.8)',backgroundColor:'rgba(229,62,62,0.1)',pointBackgroundColor:'rgba(229,62,62,0.8)',pointRadius:6,pointHoverRadius:8},
+      {label:'Latest',data:[81.25,80,79.69,99.37],borderColor:'rgba(108,92,231,0.95)',backgroundColor:'rgba(108,92,231,0.12)',pointBackgroundColor:'rgba(108,92,231,0.95)',pointRadius:6,pointHoverRadius:8}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{labels:{font:{size:12},color:'#4a5568',padding:20}},
+      tooltip:{callbacks:{label:function(ctx){return ctx.dataset.label+': '+ctx.raw;}}}
+    },
+    scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:10},backdropColor:'transparent',color:'#a0aec0'},grid:{color:'#e2e8f0'},pointLabels:{font:{size:12,weight:'700'},color:'#4a5568'}}}
+  }
+});
+
+// ── STEPS CHART ──
+new Chart(document.getElementById('stepsChart'),{
+  type:'bar',
+  data:{labels:qLabels,datasets:[
+    {label:'Avg Steps',data:qData.map(r=>r[9]),backgroundColor:'rgba(49,130,206,0.55)',borderRadius:4,yAxisID:'y'},
+    {label:'Sleep (hrs)',data:qData.map(r=>r[10]),type:'line',borderColor:'#6c5ce7',backgroundColor:'transparent',tension:0.4,pointRadius:3,yAxisID:'y1'}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:11},color:'#4a5568'}},dataLabels:{show:true,font:'bold 8px Outfit',formatter:v=>typeof v==='number'&&v>100?v.toLocaleString():v}},scales:{x:{ticks:{font:{size:9}},grid:{display:false}},y:{ticks:{font:{size:9}},grid:{color:'#f1f5f9'},title:{display:true,text:'Steps',font:{size:9}}},y1:{position:'right',ticks:{font:{size:9}},grid:{display:false},min:5,max:8,title:{display:true,text:'Sleep hrs',font:{size:9}}}}}
+});
+
+// ── TREND CHARTS ──
+const tLabels=['Jun-25','Aug-25','Oct-25','Dec-25','Feb-26','Apr-26','Jun-26'];
+new Chart(document.getElementById('weightTrendChart'),{
+  type:'line',
+  data:{labels:tLabels,datasets:[{label:'Weight (kg)',data:[102,96.2,89.8,83.2,77.3,73.5,72.1],borderColor:'#dd6b20',backgroundColor:'rgba(221,107,32,0.08)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#dd6b20'}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:11},color:'#4a5568'}},dataLabels:{show:true,font:'bold 9px Outfit',color:'#dd6b20',formatter:v=>v.toFixed(1)}},scales:{x:{ticks:{font:{size:10}},grid:{color:'#f1f5f9'}},y:{min:65,max:110,ticks:{font:{size:10}},grid:{color:'#f1f5f9'}}}}
+});
+new Chart(document.getElementById('bmiChart'),{
+  type:'line',
+  data:{labels:tLabels,datasets:[{label:'BMI',data:[35.12,32.5,30.1,27.8,26.0,24.8,24.66],borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,0.07)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#7c3aed'}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:11},color:'#4a5568'}},dataLabels:{show:true,font:'bold 9px Outfit',color:'#7c3aed',formatter:v=>v.toFixed(1)}},scales:{x:{ticks:{font:{size:10}},grid:{color:'#f1f5f9'}},y:{min:22,max:38,ticks:{font:{size:10}},grid:{color:'#f1f5f9'}}}}
+});
+new Chart(document.getElementById('visceralChart'),{
+  type:'bar',
+  data:{labels:tLabels,datasets:[{label:'Visceral Fat',data:[17,15.5,13,11,9.5,8,7],backgroundColor:['rgba(229,62,62,0.65)','rgba(221,107,32,0.65)','rgba(221,107,32,0.55)','rgba(214,158,46,0.6)','rgba(72,187,120,0.6)','rgba(108,92,231,0.65)','rgba(108,92,231,0.8)'],borderRadius:6}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:11},color:'#4a5568'}},dataLabels:{show:true,font:'bold 9px Outfit',formatter:v=>v}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{min:0,max:22,ticks:{font:{size:10}},grid:{color:'#f1f5f9'}}}}
+});
+new Chart(document.getElementById('fatChart'),{
+  type:'line',
+  data:{labels:tLabels,datasets:[{label:'Body Fat %',data:[41.3,37.8,34.2,30.5,27.1,23.8,21.5],borderColor:'#3182ce',backgroundColor:'rgba(49,130,206,0.08)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#3182ce'}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:11},color:'#4a5568'}},dataLabels:{show:true,font:'bold 9px Outfit',color:'#3182ce',formatter:v=>v.toFixed(1)}},scales:{x:{ticks:{font:{size:10}},grid:{color:'#f1f5f9'}},y:{min:18,max:47,ticks:{font:{size:10}},grid:{color:'#f1f5f9'}}}}
+});
+
+// ── MODAL DATA ──
+const modals = {
+  hba1c:{title:'HbA1c — Glycated Hemoglobin',sub:'Primary diabetes marker. Below 5.7 is normal, 5.7–6.4 is prediabetes, 6.5+ is diabetic.',
+    stats:[{l:'Start Value',v:'11.00',c:'rc'},{l:'Latest Value',v:'5.70',c:'tc'},{l:'Normal Range',v:'< 5.6',c:''},{l:'Improvement',v:'48%',c:'tc'}],
+    chart:{labels:['Start','Q1','Q2','Q3','Q4','Latest'],data:[11,9.2,7.8,6.8,6.1,5.70],color:'#00b896',min:5,max:12}},
+  weight:{title:'Weight Journey',sub:'Total weight lost: 29.9 kg over 352 days of the program.',
+    stats:[{l:'Start Weight',v:'102 kg',c:'rc'},{l:'Current Weight',v:'72.1 kg',c:'tc'},{l:'Total Lost',v:'29.9 kg',c:'tc'},{l:'% Reduction',v:'29.3%',c:'tc'}],
+    chart:{labels:['Jun','Aug','Oct','Dec','Feb','Apr','Jun 26'],data:[102,96.2,89.8,83.2,77.3,73.5,72.1],color:'#dd6b20',min:65,max:110}},
+  metabolic:{title:'Metabolic Score (MHS)',sub:'Composite score of all metabolic health parameters. Higher is better, 100 is perfect.',
+    stats:[{l:'Start Score',v:'65.53',c:'rc'},{l:'Latest Score',v:'98.98',c:'tc'},{l:'Improvement',v:'+51%',c:'tc'},{l:'Diabetes Score',v:'100.00',c:'tc'}],
+    chart:{labels:['Start','Q1','Q2','Q3','Q4','Latest'],data:[65.53,72,80,89,95,98.98],color:'#3182ce',min:60,max:102}},
+  metage:{title:'Metabolic Age',sub:'Metabolic age reflects how well your body functions compared to age norms. Member is 27 chronologically.',
+    stats:[{l:'Start Metabolic Age',v:'34 yrs',c:'rc'},{l:'Current Metabolic Age',v:'27 yrs',c:'tc'},{l:'Years Reversed',v:'7 years',c:'tc'},{l:'Real Age',v:'27 yrs',c:''}],
+    chart:{labels:['Start','Q2','Q3','Q4','Latest'],data:[34,32,30,28,27],color:'#00b896',min:24,max:37}},
+  bmi:{title:'BMI — Body Mass Index',sub:'BMI dropped from obese (34.88) to the normal healthy range (24.66).',
+    stats:[{l:'Start BMI',v:'34.88',c:'rc'},{l:'Latest BMI',v:'24.66',c:'tc'},{l:'Category Start',v:'Obese',c:'rc'},{l:'Category Now',v:'Normal',c:'tc'}],
+    chart:{labels:['Jun','Aug','Oct','Dec','Feb','Apr','Jun 26'],data:[35.12,32.5,30.1,27.8,26.0,24.8,24.66],color:'#7c3aed',min:22,max:38}},
+  visceral:{title:'Visceral Fat Level',sub:'Visceral fat surrounds organs. High levels cause metabolic disease. Now in healthy range.',
+    stats:[{l:'Start Level',v:'17.0',c:'rc'},{l:'Latest Level',v:'7.0',c:'tc'},{l:'Reduction',v:'59%',c:'tc'},{l:'Target',v:'< 12',c:''}],
+    chart:{labels:['Jun','Aug','Oct','Dec','Feb','Apr','Jun 26'],data:[17,15.5,13,11,9.5,8,7],color:'#00b896',min:0,max:20}},
+  cholesterol:{title:'Total Cholesterol',sub:'Normal range is 125–200. Started at 220 (high), now well within normal at 136.',
+    stats:[{l:'Start',v:'220',c:'rc'},{l:'Latest',v:'136',c:'tc'},{l:'HDL (Start→Now)',v:'28→49.9',c:'tc'},{l:'Triglycerides',v:'244→54.6',c:'tc'}],
+    chart:{labels:['Start','Latest'],data:[220,136],color:'#3182ce',min:100,max:240}},
+  homa:{title:'HOMA2-IR — Insulin Resistance',sub:'HOMA2-IR measures insulin resistance. Below 1.2 is normal. Member has nearly reversed resistance.',
+    stats:[{l:'Start HOMA2-IR',v:'3.65',c:'rc'},{l:'Latest HOMA2-IR',v:'1.19',c:'tc'},{l:'HOMA2-B (β-cell)',v:'34→191',c:'tc'},{l:'Sensitivity',v:'27→83',c:'tc'}],
+    chart:{labels:['Start','Q1','Q2','Q3','Latest'],data:[3.65,3.0,2.3,1.7,1.19],color:'#7c3aed',min:0.5,max:4}},
+};
+
+let modalChartInst = null;
+function openModal(key){
+  const m = modals[key]; if(!m) return;
+  document.getElementById('modal-title').textContent = m.title;
+  document.getElementById('modal-sub').textContent = m.sub;
+  const statsEl = document.getElementById('modal-stats');
+  statsEl.innerHTML = m.stats.map(s=>`<div class="ms-item"><div class="ms-label">${s.l}</div><div class="ms-val ${s.c}">${s.v}</div></div>`).join('');
+  const cw = document.getElementById('modal-chart-wrap');
+  if(modalChartInst){modalChartInst.destroy();modalChartInst=null;}
+  if(m.chart){
+    cw.style.display='block';
+    const ctx = document.getElementById('modal-chart').getContext('2d');
+    modalChartInst = new Chart(ctx,{
+      type:'line',
+      data:{labels:m.chart.labels,datasets:[{label:'',data:m.chart.data,borderColor:m.chart.color,backgroundColor:m.chart.color+'18',fill:true,tension:0.4,pointRadius:5,pointBackgroundColor:m.chart.color}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11}},grid:{color:'#f1f5f9'}},y:{min:m.chart.min,max:m.chart.max,ticks:{font:{size:11}},grid:{color:'#f1f5f9'}}}}
+    });
+  } else { cw.style.display='none'; }
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(e){
+  if(e.target.id==='modal') document.getElementById('modal').classList.remove('open');
+}
+</script>
+</body>
+</html>
